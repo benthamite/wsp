@@ -727,5 +727,14 @@
       (goto-char (point-min))
       (should (get-text-property (point) 'read-only)))))
 
+(ert-deftest wsp-test-format-body ()
+  (let* ((text "*hello* _there_ file_name_x")
+         (body (wsp-chat-format-body text)))
+    (should (equal body text))
+    (should (get-text-property 2 'face body))
+    (should (get-text-property 10 'face body))
+    (should-not (get-text-property 19 'face body))
+    (should-not (text-properties-at 2 text))))
+
 (provide 'wsp-test)
 ;;; wsp-test.el ends here

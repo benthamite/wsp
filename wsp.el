@@ -287,6 +287,9 @@ without any file changing."
                               (setq wsp--refresh-scheduled nil)
                               (wsp--refresh)))))
 
+(defvar wsp-after-refresh-hook nil
+  "Hook run after a store refresh, even with no chat list displayed.")
+
 (defun wsp--refresh ()
   "Redraw the list and the chats marked dirty, and update notifications.
 A failure in one buffer is logged and does not stop the others."
@@ -300,6 +303,7 @@ A failure in one buffer is logged and does not stop the others."
                 (member (buffer-local-value 'wsp-chat-key buffer)
                         (mapcar #'wsp-db-canonical dirty)))
         (wsp--guarded (buffer-name buffer) #'wsp-chat-redraw buffer)))
+    (wsp--guarded "refresh subscribers" #'run-hooks 'wsp-after-refresh-hook)
     (wsp--guarded "notifications" #'wsp-notify-check)
     (when wsp-indicator-mode
       (wsp--guarded "the indicator" #'wsp-notify-update-indicator))

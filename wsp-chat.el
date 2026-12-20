@@ -553,7 +553,7 @@ REACTIONS and RECEIPTS are the tables of `wsp-db-reactions' and
             (delete-char -1)
           (setq text nil))))
     (when (and text (not (string-empty-p text)))
-      (insert "  " (wsp-chat--indent text)))
+      (insert "  " (wsp-chat--indent (wsp-chat-format-body text))))
     (when (plist-get msg :edited)
       (insert (propertize " (edited)" 'face 'wsp-annotation-face)))
     (when (plist-get msg :from-me)
@@ -563,6 +563,22 @@ REACTIONS and RECEIPTS are the tables of `wsp-db-reactions' and
                     (_ (propertize "✓" 'face 'wsp-annotation-face)))))
     (unless (and kind (not (string-empty-p kind)) (null text))
       (insert "\n"))))
+
+(defun wsp-chat-format-body (text)
+  "Return a copy of TEXT with bold and italic spans styled.
+Keep delimiters visible so copying and editing preserve the wire text."
+  (let ((body (copy-sequence text)))
+    (save-match-data
+      (dolist (pair '(("*" . bold) ("_" . italic)))
+        (let ((start 0) (mark (regexp-quote (car pair))))
+          (while (string-match
+                  (concat "\\(?:\\`\\|[^[:alnum:]\\\\]\\)" mark
+                          "\\([^ \t\n]\\(?:[^\n]*?[^ \t\n]\\)?\\)" mark
+                          "\\(?:\\'\\|[^[:alnum:]]\\)") body start)
+            (add-face-text-property (match-beginning 1) (match-end 1)
+                                    (cdr pair) nil body)
+            (setq start (1+ (match-end 1)))))))
+    body))
 
 (defun wsp-chat--indent (text)
   "Return TEXT with its continuation lines indented like the first."

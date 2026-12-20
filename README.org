@@ -201,6 +201,12 @@ The hooks ~wsp-api-event-functions~ and ~wsp-api-status-functions~ run, respecti
 #+findex: wsp-chat-previous-message
 A chat buffer, named =*wsp: NAME*= and in ~wsp-chat-mode~, has the history above and the prompt and input area below.  The history is read-only and drawn from the store; it redraws when the chat changes, keeping your input, its undo history, point and the start of every window showing it on the same message.
 
+#+findex: wsp-chat-format-body
+~wsp-chat-format-body~ displays =*bold*= and =_italic_= spans on a line while keeping their markers for copying. Type the markers in the composer to send them. Editing retains the original text.
+
+#+vindex: wsp-after-refresh-hook
+~wsp-after-refresh-hook~ runs after a store refresh even when the chat list is closed. Other chat lists can use it to schedule an update.
+
 Messages are grouped under a header naming the sender and time.  Each shows the message it replies to (=┃ Name: text=), its text with =(edited)= if edited, =[deleted]= if deleted, its attachment ([[#h:attachments][Attachments]]) and its reactions grouped by emoji.  Your own messages end in =✓= once sent, grey =✓✓= once delivered and coloured =✓✓= once read.  WhatsApp records that are not messages, such as =[messageHistoryNotice]=, are dimmed.
 
 The buffer first shows the newest ~wsp-history-page-size~ messages.  =C-c C-l= (~wsp-chat-load-more~), or =g= on a message, adds as many older ones, back to the start of the archive.  Loaded history stays loaded as new messages arrive.  On messages, =n= and =p= move to the next and previous message.

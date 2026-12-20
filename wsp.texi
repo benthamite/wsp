@@ -265,6 +265,12 @@ The hooks @code{wsp-api-event-functions} and @code{wsp-api-status-functions} run
 @findex wsp-chat-previous-message
 A chat buffer@comma{} named @samp{*wsp: NAME*} and in @code{wsp-chat-mode}@comma{} has the history above and the prompt and input area below.  The history is read-only and drawn from the store; it redraws when the chat changes@comma{} keeping your input@comma{} its undo history@comma{} point and the start of every window showing it on the same message.
 
+@findex wsp-chat-format-body
+@code{wsp-chat-format-body} displays @samp{*bold*} and @samp{_italic_} spans on a line while keeping their markers for copying. Type the markers in the composer to send them. Editing retains the original text.
+
+@vindex wsp-after-refresh-hook
+@code{wsp-after-refresh-hook} runs after a store refresh even when the chat list is closed. Other chat lists can use it to schedule an update.
+
 Messages are grouped under a header naming the sender and time.  Each shows the message it replies to (@samp{┃ Name: text})@comma{} its text with @samp{(edited)} if edited@comma{} @samp{[deleted]} if deleted@comma{} its attachment (@ref{Attachments, , Attachments}) and its reactions grouped by emoji.  Your own messages end in @samp{✓} once sent@comma{} grey @samp{✓✓} once delivered and coloured @samp{✓✓} once read.  WhatsApp records that are not messages@comma{} such as @samp{[messageHistoryNotice]}@comma{} are dimmed.
 
 The buffer first shows the newest @code{wsp-history-page-size} messages.  @samp{C-c C-l} (@code{wsp-chat-load-more})@comma{} or @samp{g} on a message@comma{} adds as many older ones@comma{} back to the start of the archive.  Loaded history stays loaded as new messages arrive.  On messages@comma{} @samp{n} and @samp{p} move to the next and previous message.
